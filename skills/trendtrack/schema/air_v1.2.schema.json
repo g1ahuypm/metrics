@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "air_v1.2.schema.json",
+  "title": "Ad Intelligence Record (AIR) v1.2 — TrendTrack source",
+  "type": "object",
+  "required": ["air_version", "source", "copy", "intelligence", "creative_dna", "extraction_meta"],
+  "$defs": {
+    "text_source": {
+      "enum": ["trendtrack_field", "visual_overlay", "video_text_card", "video_transcript", "synthesized", null]
+    },
+    "hook_pattern": {
+      "enum": [
+        "question", "bold_claim", "statistic", "pain_point", "curiosity_gap", "social_proof",
+        "testimonial_lead", "before_after", "problem_agitate", "us_vs_them", "offer_lead",
+        "tagline_lead", "quoted_objection", "meme_format", "myth_buster", "story_open", "direct_callout", null
+      ]
+    },
+    "proof_type": {
+      "enum": [
+        "customer_testimonial", "quantified_result", "before_after", "doctor_credential",
+        "expert_endorsement", "ingredient_callout", "clinical_study", "popularity_proof",
+        "comparison_to_alternative", "press_mention", "award", "guarantee", "ugc_demo",
+        "review_rating", "founder_story", "certification"
+      ]
+    }
+  },
+  "properties": {
+    "air_version": { "const": "1.2" },
+    "source": {
+      "type": "object",
+      "required": ["provider", "platform", "ad_id", "brand", "fetched_at"],
+      "properties": {
+        "provider": { "const": "trendtrack" },
+        "platform": { "enum": ["meta", "tiktok", "google"] },
+        "ad_id": { "type": "string", "description": "TrendTrack id, e.g. facebook_123, tiktok_123, google_CR123" },
+        "collation_id": { "type": ["string", "null"] },
+        "duplicate_count": { "type": ["integer", "null"] },
+        "brand": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "domain": { "type": ["string", "null"] },
+            "shop_id": { "type": ["string", "null"] },
+            "facebook_page_id": { "type": ["string", "null"] },
+            "brandtracker_id": { "type": ["string", "null"] }
+          }
+        },
+        "fetched_at": { "type": "string", "format": "date-time" },
+        "status": { "enum": ["active", "inactive", null] },
+        "first_seen": { "type": ["string", "null"] },
+        "last_seen": { "type": ["string", "null"] },
+        "ad_library_url": { "type": ["string", "null"] },
+        "landing_page_url": { "type": ["string", "null"] },
+        "media_type": { "enum": ["image", "video", "carousel", null] },
+        "media_url": { "type": ["string", "null"] },
+        "thumbnail_url": { "type": ["string", "null"] },
+        "media_paths": { "type": "array", "items": { "type": "string" } },
+        "media_orientation": { "enum": ["portrait", "square", "landscape", null] },
+        "video_duration_sec_actual": { "type": ["number", "null"] },
+        "countries": { "type": "array", "items": { "type": "string" } },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "reach": { "type": ["number", "null"] },
+            "reach_delta_7d": { "type": ["number", "null"] },
+            "est_spend_usd": { "type": ["number", "null"] },
+            "days_running": { "type": ["integer", "null"] },
+            "current_rank": { "type": ["integer", "null"] },
+            "rank_delta": { "type": ["integer", "null"] },
+            "views": { "type": ["number", "null"] },
+            "likes": { "type": ["number", "null"] },
+            "scaling_verdict": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "copy": {
+      "type": "object",
+      "properties": {
+        "headline": { "type": ["string", "null"] },
+        "headline_source": { "$ref": "#/$defs/text_source" },
+        "primary_text": { "type": ["string", "null"] },
+        "primary_text_source": { "$ref": "#/$defs/text_source" },
+        "link_description": { "type": ["string", "null"] },
+        "link_description_source": { "$ref": "#/$defs/text_source" },
+        "cta": { "type": ["string", "null"] },
+        "cta_source": { "$ref": "#/$defs/text_source" }
+      }
+    },
+    "intelligence": {
+      "type": "object",
+      "required": ["hook", "hook_source", "hook_pattern", "angle", "creative_locus"],
+      "properties": {
+        "hook": { "type": "string", "minLength": 1 },
+        "hook_source": { "$ref": "#/$defs/text_source" },
+        "hook_pattern": { "$ref": "#/$defs/hook_pattern" },
+        "secondary_hook_pattern": { "$ref": "#/$defs/hook_pattern" },
+        "tertiary_hook_pattern": { "$ref": "#/$defs/hook_pattern" },
+        "angle": { "type": "string" },
+        "awareness_stage": { "enum": ["unaware", "problem_aware", "solution_aware", "product_aware", "most_aware"] },
+        "persona": {
+          "type": "object",
+          "properties": {
+            "speaker": { "type": "string" },
+            "audience": { "type": "string" },
+            "voice": { "type": "string" }
+          }
+        },
+        "claims": { "type": "array", "items": { "type": "string" } },
+        "proof_elements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "evidence"],
+            "properties": {
+              "type": { "$ref": "#/$defs/proof_type" },
+              "evidence": { "type": "string" },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "emotional_valence": {
+          "type": "object",
+          "properties": {
+            "primary": { "type": "string" },
+            "secondary": { "type": ["string", "null"] },
+            "intensity": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "offer": { "type": ["string", "null"] },
+        "is_dynamic_template_leak": { "type": "boolean" },
+        "template_leak_evidence": { "type": "array", "items": { "type": "string" } },
+        "creative_locus": { "enum": ["image_first", "copy_first", "hybrid", "video_first"] }
+      }
+    },
+    "visual": {
+      "type": ["object", "null"],
+      "properties": {
+        "format": {
+          "enum": [
+            "product_hero", "lifestyle", "ugc_selfie", "before_after_split", "comparison_chart",
+            "testimonial_card", "text_only", "meme", "infographic", "founder_photo",
+            "unboxing", "flat_lay", "native_screenshot", "collage"
+          ]
+        },
+        "subjects": { "type": "array", "items": { "type": "string" } },
+        "setting": { "type": "string" },
+        "style": { "type": "string" },
+        "text_overlay": { "type": ["string", "null"] },
+        "color_palette": { "type": "array", "items": { "type": "string" } },
+        "composition_notes": { "type": "string" },
+        "carousel_cards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "video_storyboard": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["start_sec", "end_sec", "shot_type", "visual"],
+        "properties": {
+          "start_sec": { "type": "number" },
+          "end_sec": { "type": "number" },
+          "shot_type": { "type": "string" },
+          "visual": { "type": "string" },
+          "audio_transcript": { "type": ["string", "null"] },
+          "music_mood": { "type": ["string", "null"] },
+          "text_overlay": { "type": ["string", "null"] },
+          "narrative_purpose": { "enum": ["hook", "problem", "agitate", "solution", "demo", "proof", "offer", "cta", "brand"] }
+        }
+      }
+    },
+    "creative_dna": {
+      "type": "object",
+      "properties": {
+        "tone_keywords": { "type": "array", "items": { "type": "string" } },
+        "pacing": { "enum": ["static", "slow", "medium", "fast", "frenetic"] },
+        "complexity": { "enum": ["low", "medium", "high"] },
+        "repurpose_potential": { "enum": ["low", "medium", "high"] },
+        "claim_density": { "enum": ["low", "medium", "high"] }
+      }
+    },
+    "extraction_meta": {
+      "type": "object",
+      "properties": {
+        "model": { "type": "string" },
+        "pipeline_version": { "type": "string" },
+        "trendtrack_tools_used": { "type": "array", "items": { "type": "string" } },
+        "extracted_at": { "type": "string" },
+        "soft_errors": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

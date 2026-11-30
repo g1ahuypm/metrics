@@ -1,0 +1,90 @@
+{
+  "air_version": "1.2",
+  "source": {
+    "provider": "trendtrack",
+    "platform": "meta",
+    "ad_id": "facebook_1234567890123456",
+    "collation_id": "c_9f3a1e",
+    "duplicate_count": 14,
+    "brand": {
+      "name": "Example Brand",
+      "domain": "examplebrand.com",
+      "shop_id": "00000000-0000-0000-0000-000000000000",
+      "facebook_page_id": "100000000000000",
+      "brandtracker_id": null
+    },
+    "fetched_at": "2026-11-30T23:10:00Z",
+    "status": "active",
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-11-30",
+    "ad_library_url": "https://www.facebook.com/ads/library/?id=1234567890123456",
+    "landing_page_url": "https://examplebrand.com/products/cramp-relief",
+    "media_type": "video",
+    "media_url": "https://cdn.example.com/ad.mp4",
+    "thumbnail_url": "https://cdn.example.com/ad.jpg",
+    "media_paths": ["media/facebook_1234567890123456.mp4"],
+    "media_orientation": "portrait",
+    "video_duration_sec_actual": 31.4,
+    "countries": ["US", "GB"],
+    "metrics": {
+      "reach": 412000,
+      "reach_delta_7d": 96000,
+      "est_spend_usd": 3708,
+      "days_running": 59,
+      "current_rank": 2,
+      "rank_delta": 11,
+      "views": null,
+      "likes": null,
+      "scaling_verdict": "scaling"
+    }
+  },
+  "copy": {
+    "headline": "Period cramps? Not this month.",
+    "headline_source": "trendtrack_field",
+    "primary_text": "I tried everything for my cramps. Then I tried this.",
+    "primary_text_source": "trendtrack_field",
+    "link_description": null,
+    "link_description_source": null,
+    "cta": "SHOP_NOW",
+    "cta_source": "trendtrack_field"
+  },
+  "intelligence": {
+    "hook": "I tried everything for my cramps. Then I tried this.",
+    "hook_source": "video_transcript",
+    "hook_pattern": "testimonial_lead",
+    "secondary_hook_pattern": "pain_point",
+    "tertiary_hook_pattern": null,
+    "angle": "Drug-free cramp relief that works in minutes",
+    "awareness_stage": "problem_aware",
+    "persona": { "speaker": "Woman, late 20s, UGC creator", "audience": "Women with painful periods", "voice": "casual, confessional" },
+    "claims": ["Relief in 15 minutes", "No pills"],
+    "proof_elements": [
+      { "type": "customer_testimonial", "evidence": "Creator describes 3 months of use", "source": "video_transcript" },
+      { "type": "popularity_proof", "evidence": "'Over 200,000 women' text card at 0:18", "source": "video_text_card" }
+    ],
+    "emotional_valence": { "primary": "relief", "secondary": "frustration", "intensity": 0.7 },
+    "offer": "Free shipping + 60-day guarantee",
+    "is_dynamic_template_leak": false,
+    "template_leak_evidence": [],
+    "creative_locus": "video_first"
+  },
+  "visual": null,
+  "video_storyboard": [
+    { "start_sec": 0, "end_sec": 3.2, "shot_type": "selfie close-up", "visual": "Creator in bed holding stomach", "audio_transcript": "I tried everything for my cramps.", "music_mood": "none", "text_overlay": "I tried EVERYTHING", "narrative_purpose": "hook" },
+    { "start_sec": 3.2, "end_sec": 9.0, "shot_type": "product demo", "visual": "Device applied to lower abdomen", "audio_transcript": "Then I tried this.", "music_mood": "soft lo-fi", "text_overlay": null, "narrative_purpose": "solution" }
+  ],
+  "creative_dna": {
+    "tone_keywords": ["confessional", "relatable", "calm"],
+    "pacing": "medium",
+    "complexity": "low",
+    "repurpose_potential": "high",
+    "claim_density": "medium"
+  },
+  "extraction_meta": {
+    "model": "claude",
+    "pipeline_version": "trendtrack-air-1.2",
+    "trendtrack_tools_used": ["lookup", "search_ads", "scan_ad"],
+    "extracted_at": "2026-11-30T23:12:00Z",
+    "soft_errors": []
+  }
+}
